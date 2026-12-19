@@ -1,0 +1,38 @@
+.button {
+  position: fixed;
+  right: var(--space-4);
+  /* Mobile: bottom nav ke upar */
+  bottom: calc(
+    var(--bottom-nav-h) + env(safe-area-inset-bottom) + var(--space-4)
+  );
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--color-white);
+  background: #25d366; /* WhatsApp ka official green */
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.button:hover {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-lg);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+/* Desktop: bottom nav nahi hai, to neeche ke paas */
+@media (min-width: 900px) {
+  .button {
+    right: var(--space-6);
+    bottom: var(--space-6);
+  }
+}

@@ -1,0 +1,475 @@
+/* ---------- Intro ---------- */
+.intro {
+  padding-block: var(--space-8) var(--space-7);
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 80% 0%,
+      rgba(232, 169, 75, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 10% 100%,
+      rgba(220, 53, 24, 0.2),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--color-navy) 0%, var(--color-night) 100%);
+}
+
+.introInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-glow);
+}
+
+.title {
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  color: var(--color-white);
+}
+
+.lead {
+  max-width: 32rem;
+  font-size: var(--fs-lead);
+  color: rgba(245, 240, 230, 0.88);
+}
+
+/* ---------- Shared small label ---------- */
+.labelAccent {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+/* ---------- The Setting ---------- */
+.setting {
+  padding-block: var(--section-y);
+  background: var(--bg-page);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 40rem;
+  margin-bottom: var(--space-7);
+}
+
+.sectionHeader h2 {
+  color: var(--color-navy);
+}
+
+.settingList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.settingItem {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.number {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  color: var(--color-vermilion);
+}
+
+.settingBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settingBody h3 {
+  color: var(--color-navy);
+}
+
+.settingBody p {
+  max-width: 34rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Menu placeholder ---------- */
+.menu {
+  padding-block: var(--section-y);
+  background: var(--bg-muted);
+}
+
+.menuCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  background: var(--bg-card);
+  border: 1px dashed var(--color-navy-soft);
+  border-radius: var(--radius-sm);
+}
+
+.menuCard h2 {
+  color: var(--color-navy);
+}
+
+.menuText {
+  max-width: 32rem;
+  color: var(--text-soft);
+}
+
+.menuCall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-3);
+  padding: 0 var(--space-5);
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.menuCall:hover {
+  background: var(--color-vermilion-deep);
+}
+
+/* ---------- Tablet / Desktop ---------- */
+@media (min-width: 640px) {
+  .menuCall {
+    width: auto;
+  }
+
+  .menuCard {
+    padding: var(--space-7) var(--space-7);
+  }
+}
+
+@media (min-width: 900px) {
+  .intro {
+    padding-block: var(--space-9) var(--space-8);
+  }
+
+  .settingItem {
+    grid-template-columns: 6rem 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+  }
+}
+
+/* ---------- Dark + gold café page ---------- */
+.intro {
+  padding-block: var(--space-9) var(--space-8);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 85% 0%,
+      rgba(227, 176, 98, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 5% 100%,
+      rgba(227, 176, 98, 0.1),
+      transparent 70%
+    ),
+    var(--color-ink);
+}
+
+.eyebrow {
+  letter-spacing: 0.3em;
+}
+
+/* "The Setting" list: glass rows */
+.settingList {
+  gap: var(--space-4);
+  border-top: 0;
+}
+
+.settingItem {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg-card);
+  transition:
+    transform var(--t-slow) var(--ease),
+    border-color var(--t-slow) var(--ease);
+}
+
+.settingItem:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+}
+
+.number {
+  font-style: italic;
+  background: linear-gradient(
+    180deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Menu card */
+.menu {
+  background: var(--color-ink-2);
+  border-block: 1px solid var(--line);
+}
+
+.menuCard {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 100% 0%,
+      rgba(227, 176, 98, 0.14),
+      transparent 70%
+    ),
+    var(--bg-card);
+}
+
+.menuCall {
+  min-height: 52px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  color: var(--color-ink);
+  box-shadow: 0 8px 28px rgba(227, 176, 98, 0.25);
+}
+
+.menuCall:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  filter: brightness(1.06);
+}
+
+.menuMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.menuPhoto {
+  object-fit: cover;
+}
+
+/* ---------- Café hero with photo ---------- */
+.intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(34rem, 72svh);
+  overflow: hidden;
+  padding-block: var(--space-9) var(--space-8);
+}
+
+.introPhoto {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.introShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 11, 16, 0.88) 0%,
+      rgba(7, 11, 16, 0.55) 55%,
+      rgba(7, 11, 16, 0.2) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 11, 16, 0.45) 0%,
+      rgba(7, 11, 16, 0) 40%,
+      rgba(7, 11, 16, 0.95) 100%
+    );
+}
+
+.introInner {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .intro {
+    min-height: min(40rem, 78svh);
+  }
+
+  .introPhoto {
+    object-position: 70% 50%;
+  }
+}
+
+
+/* ---------- Setting: photo tiles ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--color-ink-2);
+  transition: border-color var(--t-slow) var(--ease);
+}
+
+.tilePhoto {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.tileShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 16, 0.15) 0%,
+    rgba(7, 11, 16, 0.2) 35%,
+    rgba(7, 11, 16, 0.92) 100%
+  );
+}
+
+.tileNum {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-5);
+  font-family: var(--ff-display);
+  font-size: var(--fs-h1);
+  font-style: italic;
+  line-height: 1;
+  background: linear-gradient(
+    180deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tileBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tileBody h3 {
+  color: var(--color-cream);
+}
+
+.tileBody p {
+  max-width: 28rem;
+  font-size: var(--fs-small);
+  color: rgba(244, 234, 216, 0.82);
+}
+
+/* ---------- Menu: photo + text side by side ---------- */
+.menuCard {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4);
+}
+
+.menuMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.menuContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.menuContent h2 {
+  color: var(--color-cream);
+}
+
+@media (min-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+
+  .tile {
+    aspect-ratio: 4 / 5;
+  }
+
+  .tile:hover {
+    border-color: var(--color-gold);
+  }
+
+  .tile:hover .tilePhoto {
+    transform: scale(1.06);
+  }
+
+  .menuCard {
+    grid-template-columns: 5fr 6fr;
+    gap: var(--space-7);
+    padding: var(--space-5);
+  }
+
+  .menuMedia {
+    aspect-ratio: 1 / 1;
+    max-height: 26rem;
+  }
+
+  .menuContent {
+    padding: var(--space-4);
+  }
+}

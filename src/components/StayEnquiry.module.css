@@ -1,0 +1,137 @@
+.trigger {
+  border: 0;
+  cursor: pointer;
+}
+
+/* Global reset margin:0 karta hai, isliye margin: auto yahan dena zaroori hai */
+.dialog {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100svh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-gold-deep);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse 70% 40% at 100% 0%,
+      rgba(227, 176, 98, 0.16),
+      transparent 70%
+    ),
+    var(--color-ink-2);
+  color: var(--color-cream);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.dialog::backdrop {
+  background: rgba(3, 6, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dialog[open] {
+  animation: modal-in 320ms var(--ease);
+}
+
+.dialog[open]::backdrop {
+  animation: backdrop-in 320ms var(--ease);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-height: calc(100svh - 2rem);
+  padding: var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.title {
+  margin-top: var(--space-1);
+  font-size: var(--fs-h2);
+  color: var(--color-cream);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-cream);
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.close:hover {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Mobile: neeche se slide-up hone wala bottom sheet */
+@media (max-width: 639px) {
+  .dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+
+  .dialog[open] {
+    animation-name: sheet-in;
+  }
+
+  .panel {
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* Modal ka scrollbar chhupao (scroll phir bhi chalega) */
+.panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.panel::-webkit-scrollbar {
+  display: none;
+}

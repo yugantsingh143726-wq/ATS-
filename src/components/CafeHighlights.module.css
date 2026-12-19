@@ -1,0 +1,245 @@
+.section {
+  padding-block: var(--section-y);
+  background: var(--bg-page);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 40rem;
+  margin-bottom: var(--space-7);
+}
+
+.eyebrow {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.title {
+  color: var(--color-navy);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--text-soft);
+}
+
+/* ---------- Cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: var(--ratio-card);
+  background: var(--bg-night);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* Photo na ho to: warm amber glow + icon */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-glow);
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 35%,
+      rgba(232, 169, 75, 0.3),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--color-navy) 0%, var(--color-night) 100%);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.cardTitle {
+  color: var(--color-navy);
+}
+
+.cardText {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ---------- Button ---------- */
+.footer {
+  margin-top: var(--space-7);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.cta:hover {
+  background: var(--color-vermilion-deep);
+}
+
+/* ---------- Tablet / Desktop ---------- */
+@media (min-width: 640px) {
+  .cta {
+    width: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+
+/* ---------- Dark + gold highlights ---------- */
+.section {
+  background:
+    radial-gradient(
+      ellipse 60% 40% at 10% 0%,
+      rgba(227, 176, 98, 0.12),
+      transparent 70%
+    ),
+    var(--color-ink);
+}
+
+.accent {
+  font-style: italic;
+  background: linear-gradient(
+    180deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Mobile: swipe karne wala carousel */
+.grid {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(var(--container-pad) * -1);
+  padding-inline: var(--container-pad);
+  padding-bottom: var(--space-2);
+  scrollbar-width: none;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 78%;
+  scroll-snap-align: start;
+  border-radius: 20px;
+  border-color: var(--line);
+  background: var(--bg-card);
+  transition:
+    transform var(--t-slow) var(--ease),
+    border-color var(--t-slow) var(--ease);
+}
+
+.media {
+  aspect-ratio: 4 / 5;
+  background: var(--color-ink-2);
+}
+
+.photo {
+  transition: transform 0.9s var(--ease);
+}
+
+.placeholder {
+  color: var(--color-gold);
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 35%,
+      rgba(227, 176, 98, 0.28),
+      transparent 70%
+    ),
+    var(--color-ink-2);
+}
+
+.cta {
+  min-height: 52px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  color: var(--color-ink);
+  box-shadow: 0 8px 28px rgba(227, 176, 98, 0.25);
+}
+
+.cta:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  filter: brightness(1.06);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .card {
+    flex: none;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-gold);
+  }
+
+  .card:hover .photo {
+    transform: scale(1.06);
+  }
+}

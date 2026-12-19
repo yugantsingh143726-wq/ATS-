@@ -1,0 +1,289 @@
+/* =========================================================
+   ATS — All Terrain Stay
+   Global styles: design tokens, reset, base typography
+   Colour theme: ATS logo (Navy + Vermilion) + warm café glow
+   ========================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+   /* Brand: dark + gold theme */
+  --color-gold: #e3b062;
+  --color-gold-light: #f6d595;
+  --color-gold-deep: #b98532;
+  --color-ink: #070b10;
+  --color-ink-2: #0d141b;
+  --color-cream: #f4ead8;
+
+  /* Purane naam naye theme se map kiye, taaki baaki components na toote */
+  --color-navy: var(--color-cream);
+  --color-navy-soft: var(--color-gold);
+  --color-vermilion: var(--color-gold);
+  --color-vermilion-deep: var(--color-gold-deep);
+  --color-ivory: var(--color-cream);
+  --color-ivory-deep: var(--color-ink-2);
+  --color-sand: #1a222b;
+  --color-glow: var(--color-gold);
+  --color-night: var(--color-ink);
+  --color-charcoal: var(--color-cream);
+  --color-white: #ffffff;
+  --color-pine: #19382f;
+
+  --bg-page: var(--color-ink);
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-muted: var(--color-ink-2);
+  --bg-dark: var(--color-ink);
+  --bg-night: var(--color-ink);
+
+  --text-main: var(--color-cream);
+  --text-soft: rgba(244, 234, 216, 0.72);
+  --text-on-dark: var(--color-cream);
+  --text-accent: var(--color-gold);
+
+  --line: rgba(227, 176, 98, 0.22);
+  --line-on-dark: rgba(227, 176, 98, 0.22);
+
+  /* Fonts (layout.js se aaye variables: --font-display, --font-body) */
+  --ff-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --ff-body: var(--font-body), "Manrope", system-ui, sans-serif;
+
+  /* Fluid type scale: min size, ideal, max size */
+  --fs-display: clamp(2.25rem, 1.4rem + 4.2vw, 4.5rem);
+  --fs-h1: clamp(2rem, 1.3rem + 3vw, 3.5rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Section ki upar-neeche spacing (mobile pe chhoti, desktop pe badi) */
+  --section-y: clamp(3.5rem, 2.5rem + 5vw, 7.5rem);
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+ --bottom-nav-h: 5.25rem;
+ 
+ 
+ /* mobile bottom navigation ki height */
+
+  /* Radius (kam rounded = editorial look) */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 22, 38, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 22, 38, 0.1);
+  --shadow-lg: 0 20px 48px rgba(15, 22, 38, 0.16);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 180ms;
+  --t-slow: 320ms;
+
+  /* Image ratios */
+  --ratio-hero: 16 / 9;
+  --ratio-card: 4 / 3;
+  --ratio-portrait: 3 / 4;
+}
+
+/* ---------- 2. RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Mobile par bottom nav content ko na dhake, isliye neeche jagah chhodo */
+@media (max-width: 899px) {
+  body {
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+  }
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 3. BASE TYPOGRAPHY ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- 4. ACCESSIBILITY ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-navy);
+  color: var(--color-ivory);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 5. SHARED LAYOUT HELPERS ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+
+
+/* ---------- App feel ---------- */
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-deep) var(--color-ink);
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Purana selection cream pe cream tha, ab gold pe dark */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.page-enter {
+  animation: page-in 450ms var(--ease) backwards;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

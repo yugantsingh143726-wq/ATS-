@@ -1,0 +1,423 @@
+/* ---------- Intro ---------- */
+.intro {
+  padding-block: var(--space-8) var(--space-7);
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--line);
+}
+
+.intro > .container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.title {
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  color: var(--color-navy);
+}
+
+.lead {
+  max-width: 32rem;
+  font-size: var(--fs-lead);
+  color: var(--text-soft);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 36rem;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--color-navy);
+  background: rgba(232, 169, 75, 0.18);
+  border-left: 3px solid var(--color-glow);
+  border-radius: var(--radius-sm);
+}
+
+.notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---------- Places grid ---------- */
+.listSection {
+  padding-block: var(--section-y);
+  background: var(--bg-page);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-glow);
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(232, 169, 75, 0.3),
+      transparent 70%
+    ),
+    var(--color-navy);
+  border-radius: var(--radius-full);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tag {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.name {
+  font-size: var(--fs-h3);
+  color: var(--color-navy);
+}
+
+.text {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ---------- Getting here (dark strip) ---------- */
+.getting {
+  padding-block: var(--section-y);
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(
+      ellipse 55% 45% at 85% 10%,
+      rgba(232, 169, 75, 0.22),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--color-navy) 0%, var(--color-night) 100%);
+}
+
+.gettingInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.gettingText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gettingEyebrow {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-glow);
+}
+
+.gettingTitle {
+  color: var(--color-white);
+}
+
+.gettingLead {
+  max-width: 30rem;
+  font-size: var(--fs-lead);
+  color: rgba(245, 240, 230, 0.88);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+
+.primary {
+  background: var(--color-vermilion-deep);
+  color: var(--color-white);
+}
+
+.primary:hover {
+  background: var(--color-white);
+  color: var(--color-navy);
+}
+
+.secondary {
+  border: 1px solid rgba(245, 240, 230, 0.6);
+  color: var(--color-white);
+}
+
+.secondary:hover {
+  background: rgba(245, 240, 230, 0.14);
+  border-color: var(--color-white);
+}
+
+/* ---------- Tablet / Desktop ---------- */
+@media (min-width: 640px) {
+  .actions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 900px) {
+  .intro {
+    padding-block: var(--space-9) var(--space-8);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+
+  .gettingInner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+}
+
+/* ---------- Dark + gold explore ---------- */
+.intro {
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 85% 0%,
+      rgba(227, 176, 98, 0.2),
+      transparent 70%
+    ),
+    var(--color-ink);
+}
+
+.eyebrow {
+  letter-spacing: 0.3em;
+}
+
+.notice {
+  color: var(--color-cream);
+  background: rgba(227, 176, 98, 0.12);
+  border-left-color: var(--color-gold);
+  border-radius: 12px;
+}
+
+.card {
+  border-radius: 20px;
+  transition:
+    transform var(--t-slow) var(--ease),
+    border-color var(--t-slow) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+}
+
+.iconWrap {
+  color: var(--color-gold);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(227, 176, 98, 0.3),
+      transparent 70%
+    ),
+    var(--color-ink-2);
+}
+
+/* Getting here strip */
+.getting {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(
+      ellipse 55% 45% at 85% 10%,
+      rgba(227, 176, 98, 0.16),
+      transparent 70%
+    ),
+    var(--color-ink-2);
+}
+
+.primary,
+.secondary {
+  min-height: 52px;
+  border-radius: var(--radius-full);
+}
+
+.primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  color: var(--color-ink);
+  box-shadow: 0 8px 28px rgba(227, 176, 98, 0.25);
+}
+
+.primary:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  color: var(--color-ink);
+  filter: brightness(1.06);
+}
+
+.secondary {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+.secondary:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+
+/* ---------- Poora card clickable ---------- */
+.card {
+  position: relative;
+}
+
+.nameLink {
+  color: inherit;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.nameLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card:hover .nameLink {
+  color: var(--color-gold-light);
+}
+
+.nameLink:focus-visible {
+  outline: none;
+}
+
+.card:has(.nameLink:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(227, 176, 98, 0.45);
+}
+
+
+/* ---------- Photo cards ---------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cardMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-ink-2);
+}
+
+.cardPhoto {
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 35%,
+    rgba(227, 176, 98, 0.28),
+    transparent 70%
+  );
+}
+
+.cardShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 16, 0) 45%,
+    rgba(7, 11, 16, 0.75) 100%
+  );
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(7, 11, 16, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--color-gold);
+}
+
+.cardBody {
+  padding: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .card:hover .cardPhoto {
+    transform: scale(1.06);
+  }
+}

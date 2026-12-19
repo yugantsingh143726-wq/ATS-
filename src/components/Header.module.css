@@ -1,0 +1,304 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 4rem;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px; /* touch target */
+}
+
+.logo {
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brandName {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-navy);
+}
+
+.brandPlace {
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* ---------- Desktop navigation (mobile par hidden) ---------- */
+.nav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.navLink {
+  position: relative;
+  padding-block: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  transition: color var(--t-fast) var(--ease);
+}
+
+/* Neeche ki patli line: hover aur active par dikhegi */
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.navLink:hover {
+  color: var(--color-navy);
+}
+
+.navLink:hover::after,
+.navLink[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Button ---------- */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  flex-shrink: 0;
+  background: var(--color-vermilion-deep);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.cta:hover {
+  background: var(--color-navy);
+}
+
+/* ---------- Desktop (900px se upar) ---------- */
+@media (min-width: 900px) {
+  .inner {
+    height: 5rem;
+  }
+
+  .logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brandName {
+    font-size: 1rem;
+  }
+
+  .nav {
+    display: block;
+  }
+
+  .cta {
+    padding: 0 var(--space-5);
+    font-size: var(--fs-small);
+  }
+}
+
+/* ---------- Home: transparent overlay -> scroll par glass ---------- */
+.header {
+  transition:
+    background var(--t-slow) var(--ease),
+    border-color var(--t-slow) var(--ease),
+    backdrop-filter var(--t-slow) var(--ease);
+}
+
+.overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.overlay:not(.scrolled) .brandName,
+.overlay:not(.scrolled) .navLink {
+  color: var(--color-white);
+}
+
+.overlay:not(.scrolled) .brandPlace {
+  color: rgba(245, 240, 230, 0.8);
+}
+
+.overlay:not(.scrolled) .navLink:hover {
+  color: var(--color-glow);
+}
+
+.overlay.scrolled {
+  background: rgba(7, 11, 16, 0.72);
+
+
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom-color: var(--line);
+}
+
+
+/* ---------- Gold theme: brand, nav, CTA ---------- */
+.brandName {
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.brandPlace {
+  color: var(--color-gold);
+}
+
+.overlay:not(.scrolled) .brandPlace {
+  color: var(--color-gold);
+}
+
+.navLink[aria-current="page"],
+.overlay:not(.scrolled) .navLink[aria-current="page"] {
+  color: var(--color-gold);
+}
+
+.cta {
+  display: none;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-gold-light);
+}
+
+.cta:hover {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Hamburger (sirf mobile) */
+.burger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--color-cream);
+}
+
+/* Mobile full-screen menu */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-7);
+  padding: 5rem var(--container-pad) calc(var(--bottom-nav-h) + var(--space-6));
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 85% 10%,
+      rgba(227, 176, 98, 0.18),
+      transparent 70%
+    ),
+    var(--color-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition:
+    opacity var(--t-slow) var(--ease),
+    transform var(--t-slow) var(--ease),
+    visibility 0s linear var(--t-slow);
+}
+
+.sheetOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.sheetList {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheetLink {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  color: var(--color-cream);
+}
+
+.sheetNum {
+  font-family: var(--ff-body);
+  font-size: var(--fs-label);
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+}
+
+.sheetCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold-deep));
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .cta {
+    display: inline-flex;
+  }
+
+  .burger,
+  .sheet {
+    display: none;
+  }
+}

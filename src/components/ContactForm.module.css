@@ -1,0 +1,199 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+/* font-size 1rem: iPhone par zoom nahi hota */
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  font-size: 1rem;
+  color: var(--text-main);
+  background: var(--color-white);
+  border: 1px solid var(--color-navy-soft);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--color-navy);
+  box-shadow: 0 0 0 3px rgba(232, 169, 75, 0.45);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-vermilion-deep);
+}
+
+.error {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-vermilion-deep);
+}
+
+/* ---------- Submit + hint ---------- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  color: var(--color-white);
+  background: var(--color-navy);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.submit:hover {
+  background: var(--color-vermilion-deep);
+}
+
+.hint {
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+/* ---------- Status ---------- */
+.status {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--color-navy);
+  background: rgba(232, 169, 75, 0.18);
+  border-left: 3px solid var(--color-glow);
+  border-radius: var(--radius-sm);
+}
+
+.statusLink {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.statusLink:hover {
+  color: var(--color-vermilion-deep);
+}
+
+@media (min-width: 640px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .submit {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+
+/* ---------- Dark + gold form ---------- */
+.label {
+  color: var(--color-cream);
+}
+
+.input {
+  color: var(--color-cream);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.input::placeholder {
+  color: rgba(244, 234, 216, 0.4);
+}
+
+/* Dropdown options bhi dark rahein */
+select.input option {
+  color: var(--color-cream);
+  background: var(--color-ink-2);
+}
+
+.input:focus-visible {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(227, 176, 98, 0.3);
+}
+
+.input[aria-invalid="true"] {
+  border-color: #ff7a66;
+}
+
+.error {
+  color: #ff9a8a;
+}
+
+.submit {
+  min-height: 52px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  color: var(--color-ink);
+  box-shadow: 0 8px 28px rgba(227, 176, 98, 0.25);
+}
+
+.submit:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-light) 0%,
+    var(--color-gold) 55%,
+    var(--color-gold-deep) 100%
+  );
+  filter: brightness(1.06);
+}
+
+.status {
+  color: var(--color-cream);
+  background: rgba(227, 176, 98, 0.12);
+  border-left-color: var(--color-gold);
+  border-radius: 12px;
+}
+
+.statusLink:hover {
+  color: var(--color-gold);
+}
